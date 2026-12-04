@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0B1221;
+  --color-midnight-soft: #101A2E;
+  --color-forest: #11241F;
+  --color-forest-soft: #18322B;
+  --color-ivory: #F7F3EC;
+  --color-ivory-deep: #EFE7D9;
+  --color-gold: #D8B77C;
+  --color-gold-bright: #EBD2A3;
+  --color-lavender: #B8A9C9;
+  --color-lavender-soft: #DFD6EA;
+  --color-mauve: #7F6377;
+  --color-blush: #E8C6CA;
+  --color-ink: #171B26;
+  --color-ink-muted: #4A4E5C;
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono-alt: "Manrope", "DM Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-playfair {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-technical {
+  font-family: "Manrope", "DM Sans", sans-serif;
+}
+
+/* Subtle archival paper texture overlay */
+.archival-grid-light {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(127, 99, 119, 0.11) 1px, transparent 0);
+  background-size: 30px 30px;
+}
+
+.archival-grid-dark {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(216, 183, 124, 0.09) 1px, transparent 0);
+  background-size: 34px 34px;
+}
+
+/* Continuous Ambient CSS Keyframes */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.4%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1%, 0.6%, 0);
+  }
+}
+
+@keyframes sunlightDrift {
+  0% {
+    transform: translate3d(-6%, -2%, 0) rotate(-14deg) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(6%, 3%, 0) rotate(-10deg) scale(1.08);
+    opacity: 0.44;
+  }
+  100% {
+    transform: translate3d(-6%, -2%, 0) rotate(-14deg) scale(1);
+    opacity: 0.24;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes botanicalSway {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3.2deg) translateY(-6px);
+  }
+}
+
+@keyframes moteRise {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.72;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(14px, -68px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-sunlight-drift {
+  animation: sunlightDrift 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-botanical-sway {
+  animation: botanicalSway 8s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.animate-mote-rise {
+  animation: moteRise var(--mote-dur, 9s) ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1221;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 183, 124, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 183, 124, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-sunlight-drift,
+  .animate-float-slow,
+  .animate-botanical-sway,
+  .animate-mote-rise {
+    animation: none !important;
+  }
+}
